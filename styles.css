@@ -4,24 +4,27 @@
    ========================================================================== */
 
 :root {
-  --bg-0: #090b14;
-  --bg-1: #0e1222;
-  --bg-2: #141930;
+  --bg-0: #0e112e;
+  --bg-1: #12163a;
+  --bg-2: #1b2152;
 
-  --glass-bg: rgba(19, 24, 46, 0.62);
-  --glass-strong: rgba(16, 20, 39, 0.86);
-  --glass-border: rgba(255, 255, 255, 0.095);
-  --glass-border-hover: rgba(255, 255, 255, 0.19);
+  --glass-bg: rgba(23, 28, 69, 0.66);
+  --glass-strong: rgba(18, 22, 58, 0.9);
+  --glass-border: rgba(244, 245, 252, 0.11);
+  --glass-border-hover: rgba(255, 174, 13, 0.36);
   --specular: inset 0 1px 0 rgba(255, 255, 255, 0.085);
 
   --text-0: #ffffff;
-  --text-1: #c5cbe3;
-  --text-2: #8790b3;
+  --text-1: #cfd4ef;
+  --text-2: #8e96c2;
 
   /* Identidade oficial DestravStudio */
   --brand-cobalt: #2436e0;
+  --brand-cobalt-lt: #3c50ff;
   --brand-gold: #ffae0d;
+  --brand-gold-lt: #ffd166;
   --brand-navy: #12163a;
+  --brand-ice: #f4f5fc;
 
   /* Identidades dos apps */
   --fazai-violet: #4b2ef0;
@@ -109,7 +112,7 @@ kbd {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 0%, #131833 0%, var(--bg-0) 62%);
+  background: radial-gradient(circle at 50% 0%, #1d2566 0%, var(--brand-navy) 46%, var(--bg-0) 100%);
 }
 
 .bg-grid {
@@ -135,6 +138,7 @@ kbd {
   top: -180px;
   left: -120px;
   background: var(--brand-cobalt);
+  opacity: 0.34;
 }
 
 .aurora-cyan {
@@ -142,8 +146,8 @@ kbd {
   height: 520px;
   top: 22%;
   right: -180px;
-  background: var(--troca-cyan);
-  opacity: 0.16;
+  background: var(--brand-cobalt-lt);
+  opacity: 0.18;
 }
 
 .aurora-orange {
@@ -151,8 +155,8 @@ kbd {
   height: 480px;
   bottom: 14%;
   left: -160px;
-  background: var(--troca-orange);
-  opacity: 0.12;
+  background: var(--brand-gold);
+  opacity: 0.14;
 }
 
 /* ==================== NAVBAR ==================== */
@@ -162,8 +166,8 @@ kbd {
   z-index: 60;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  background: rgba(9, 11, 20, 0.72);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(18, 22, 58, 0.78);
+  border-bottom: 1px solid rgba(244, 245, 252, 0.09);
 }
 
 .nav-inner {
@@ -216,8 +220,12 @@ kbd {
 
 .nav-links a:hover,
 .nav-links a.active {
-  color: var(--text-0);
-  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  background: rgba(36, 54, 224, 0.28);
+}
+
+.nav-links a.active {
+  border: 1px solid rgba(60, 80, 255, 0.45);
 }
 
 .nav-actions {
@@ -264,7 +272,7 @@ kbd {
   z-index: 90;
   width: min(300px, 86vw);
   padding: 22px;
-  background: #0d1120;
+  background: #12163a;
   border-left: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
@@ -344,13 +352,14 @@ kbd {
 }
 
 .btn-primary {
-  color: #090b14;
-  background: linear-gradient(125deg, #b8c2ff 0%, #7ee8fa 55%, var(--fazai-lime) 100%);
-  box-shadow: 0 8px 26px rgba(34, 211, 238, 0.2);
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--brand-cobalt) 0%, var(--brand-cobalt-lt) 100%);
+  box-shadow: 0 10px 28px rgba(36, 54, 224, 0.38);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 12px 34px rgba(34, 211, 238, 0.34);
+  box-shadow: 0 14px 36px rgba(36, 54, 224, 0.56);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .btn-glass {
@@ -403,7 +412,7 @@ kbd {
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--troca-cyan);
+  color: var(--brand-gold);
   margin-bottom: 12px;
 }
 
@@ -431,7 +440,7 @@ kbd {
 }
 
 .text-gradient {
-  background: linear-gradient(110deg, #9d8cff 0%, var(--troca-cyan) 50%, var(--fazai-lime) 100%);
+  background: linear-gradient(110deg, var(--brand-gold) 0%, var(--brand-gold-lt) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -457,9 +466,9 @@ kbd {
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-1);
-  background: rgba(255, 255, 255, 0.055);
-  border: 1px solid var(--glass-border);
+  color: var(--brand-ice);
+  background: rgba(36, 54, 224, 0.16);
+  border: 1px solid rgba(60, 80, 255, 0.34);
   margin-bottom: 22px;
 }
 
@@ -725,8 +734,8 @@ kbd {
 
 .app-upcoming {
   border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(14, 18, 34, 0.46);
+  border-color: rgba(244, 245, 252, 0.16);
+  background: rgba(18, 22, 58, 0.52);
 }
 
 .status-badge {
@@ -1817,7 +1826,7 @@ kbd {
 .feature-card {
   padding: 22px;
   border-radius: var(--radius-md);
-  background: rgba(18, 22, 42, 0.58);
+  background: rgba(23, 28, 69, 0.58);
   border: 1px solid var(--glass-border);
   transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
 }
@@ -1875,7 +1884,7 @@ kbd {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--fazai-lime);
+  color: var(--brand-gold);
   margin-bottom: 14px;
 }
 
@@ -1955,8 +1964,8 @@ kbd {
   justify-content: space-between;
   gap: 28px;
   background:
-    radial-gradient(ellipse 55% 80% at 92% 20%, rgba(34, 211, 238, 0.14), transparent 65%),
-    radial-gradient(ellipse 55% 80% at 8% 80%, rgba(75, 46, 240, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 80% at 92% 20%, rgba(255, 174, 13, 0.14), transparent 65%),
+    radial-gradient(ellipse 55% 80% at 8% 80%, rgba(36, 54, 224, 0.28), transparent 65%),
     var(--glass-bg);
 }
 
@@ -1987,7 +1996,7 @@ kbd {
   gap: 14px;
   padding: 8px 8px 8px 18px;
   border-radius: var(--radius-pill);
-  background: rgba(9, 11, 20, 0.72);
+  background: rgba(14, 17, 46, 0.78);
   border: 1px solid var(--glass-border);
   font-family: var(--font-mono);
   font-size: 0.86rem;
@@ -2055,8 +2064,8 @@ kbd {
   width: min(520px, 100%);
   padding: 26px;
   border-radius: var(--radius-xl);
-  background: #101528;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141942;
+  border: 1px solid rgba(244, 245, 252, 0.15);
   box-shadow: var(--shadow-lg);
 }
 
@@ -2107,8 +2116,8 @@ kbd {
   z-index: 150;
   padding: 11px 20px;
   border-radius: var(--radius-pill);
-  background: #161c36;
-  border: 1px solid rgba(200, 245, 60, 0.38);
+  background: #171d4b;
+  border: 1px solid rgba(255, 174, 13, 0.48);
   color: #fff;
   font-size: 0.88rem;
   font-weight: 600;
