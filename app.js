@@ -166,6 +166,7 @@
     if (!mobileDrawer || !mobileBackdrop) return;
     mobileDrawer.hidden = !open;
     mobileBackdrop.hidden = !open;
+    document.body.classList.toggle("drawer-open", open);
     if (navToggle) navToggle.setAttribute("aria-expanded", String(open));
   }
 
@@ -653,8 +654,16 @@
   function renderRadial(catKey) {
     if (!radialRing) return;
     const group = radialData[catKey];
-    const radius = window.innerWidth <= 760 ? 108 : 134;
-    const hoverRadius = radius + 12;
+    const vw = window.innerWidth;
+    let radius = 134;
+    let hoverRadius = 146;
+    if (vw <= 480) {
+      radius = 94;
+      hoverRadius = 100;
+    } else if (vw <= 760) {
+      radius = 106;
+      hoverRadius = 114;
+    }
 
     if (radialCenterBadge) radialCenterBadge.textContent = group.badge;
     if (radialGlow) radialGlow.style.background = group.glow;
@@ -703,7 +712,14 @@
     });
   });
 
-  window.addEventListener("resize", () => renderRadial(activeCat));
+  let resizeRaf = null;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 760 && mobileDrawer && !mobileDrawer.hidden) {
+      setDrawerOpen(false);
+    }
+    if (resizeRaf) cancelAnimationFrame(resizeRaf);
+    resizeRaf = requestAnimationFrame(() => renderRadial(activeCat));
+  });
   renderRadial(activeCat);
 
   // Mobile Phone Mockup Interactive Chips

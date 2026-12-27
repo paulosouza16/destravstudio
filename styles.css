@@ -71,7 +71,21 @@ body {
   color: var(--text-0);
   line-height: 1.6;
   overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+body.drawer-open {
+  overflow: hidden;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+section[id],
+main[id] {
+  scroll-margin-top: 80px;
 }
 
 img {
@@ -297,6 +311,12 @@ kbd {
   z-index: 80;
   background: rgba(4, 6, 12, 0.68);
   backdrop-filter: blur(6px);
+  animation: backdropFadeIn 0.2s var(--ease);
+}
+
+.mobile-backdrop[hidden],
+.mobile-drawer[hidden] {
+  display: none;
 }
 
 .mobile-drawer {
@@ -307,12 +327,25 @@ kbd {
   z-index: 90;
   width: min(300px, 86vw);
   padding: 22px;
+  padding-bottom: max(22px, env(safe-area-inset-bottom));
   background: #12163a;
   border-left: 1px solid var(--glass-border);
   display: flex;
   flex-direction: column;
   gap: 20px;
+  overflow-y: auto;
   box-shadow: var(--shadow-lg);
+  animation: drawerSlideIn 0.22s var(--ease);
+}
+
+@keyframes drawerSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes backdropFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 .drawer-head {
@@ -339,6 +372,9 @@ kbd {
 }
 
 .drawer-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 12px 14px;
   border-radius: 12px;
   color: var(--text-1);
@@ -348,6 +384,13 @@ kbd {
 .drawer-links a:hover {
   background: rgba(255, 255, 255, 0.07);
   color: #fff;
+}
+
+@media (min-width: 761px) {
+  .mobile-drawer,
+  .mobile-backdrop {
+    display: none !important;
+  }
 }
 
 /* ==================== BUTTONS ==================== */
@@ -2485,9 +2528,29 @@ kbd {
   .mobile-showcase-grid {
     grid-template-columns: 1fr;
   }
+
+  .phone-mockup {
+    width: 100%;
+    max-width: 310px;
+    margin-inline: auto;
+  }
 }
 
 @media (max-width: 760px) {
+  .container {
+    width: min(1180px, 100% - 32px);
+  }
+
+  section[id],
+  main[id] {
+    scroll-margin-top: 68px;
+  }
+
+  .nav-inner {
+    height: 60px;
+    gap: 12px;
+  }
+
   .nav-links,
   .nav-actions .btn {
     display: none;
@@ -2498,7 +2561,66 @@ kbd {
   }
 
   .section {
-    padding: 68px 0;
+    padding: 56px 0;
+  }
+
+  .section-head {
+    margin-bottom: 34px;
+  }
+
+  .section-desc {
+    font-size: 0.95rem;
+  }
+
+  .hero {
+    padding: 36px 0 48px;
+  }
+
+  .hero-grid {
+    gap: 30px;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 7.6vw, 2.7rem);
+  }
+
+  .hero-subtitle {
+    font-size: 0.97rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-cta {
+    margin-bottom: 28px;
+  }
+
+  .hero-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 20px;
+  }
+
+  .metric-divider {
+    display: none;
+  }
+
+  .metric-value {
+    font-size: 0.92rem;
+  }
+
+  .metric-label {
+    font-size: 0.74rem;
+    line-height: 1.35;
+  }
+
+  .hero-app-card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .hero-card-foot {
+    flex-wrap: wrap;
+    gap: 8px;
   }
 
   .apps-grid,
@@ -2510,36 +2632,359 @@ kbd {
     grid-template-columns: 1fr;
   }
 
+  .app-summary {
+    padding: 22px;
+  }
+
+  .product-header {
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .product-identity {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .product-logo {
+    width: 62px;
+    height: 62px;
+    border-radius: 17px;
+  }
+
+  .product-lead {
+    font-size: 0.94rem;
+  }
+
+  .product-cta-group {
+    width: 100%;
+  }
+
+  .product-cta-group .btn {
+    flex: 1 1 160px;
+    padding: 11px 16px;
+    font-size: 0.9rem;
+  }
+
+  .demo-frame {
+    border-radius: 20px;
+  }
+
+  .window-topbar {
+    padding: 11px 14px;
+    gap: 10px;
+  }
+
+  .window-title {
+    font-size: 0.76rem;
+    line-height: 1.35;
+    flex: 1 1 180px;
+  }
+
+  .fazai-sidebar {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .fz-nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+
+  .fz-tab {
+    width: 100%;
+    padding: 9px 10px;
+    font-size: 0.82rem;
+  }
+
+  .fz-shortcut-hint {
+    display: none;
+  }
+
+  .fazai-stage {
+    padding: 18px 14px;
+  }
+
+  .fz-task {
+    padding: 11px 12px;
+    gap: 10px;
+  }
+
+  .fz-task-title {
+    font-size: 0.88rem;
+  }
+
+  .fz-xp-pill {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+  }
+
   .fz-arena {
     grid-template-columns: 1fr;
     gap: 8px;
+    padding: 16px 12px;
   }
 
-  .dl-card {
-    flex-direction: column;
-    align-items: flex-start;
+  .fz-invite-row code {
+    min-width: 0;
+    width: 100%;
+    word-break: break-all;
+    font-size: 0.76rem;
   }
 
-  .contact-card {
-    padding: 26px;
+  .troca-mode-switch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
-  .email-pill {
-    flex-wrap: wrap;
-    border-radius: 16px;
+  .mode-btn {
+    padding: 8px 10px;
+    font-size: 0.75rem;
+    text-align: center;
+  }
+
+  .troca-desktop-panel,
+  .troca-mobile-panel {
+    padding: 18px 14px;
+  }
+
+  .troca-cat-bar {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+
+  .cat-chip {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+
+  .radial-layout {
+    gap: 20px;
   }
 
   .radial-stage {
-    max-width: 315px;
+    max-width: 310px;
   }
 
   .radial-petal {
-    width: 98px;
+    width: 90px;
     padding: 8px 5px;
   }
 
   .petal-lbl {
     font-size: 0.65rem;
+  }
+
+  .radial-inspector {
+    padding: 18px 16px;
+  }
+
+  .inspector-title {
+    font-size: 1.28rem;
+  }
+
+  .inspector-terminal {
+    padding: 12px;
+    font-size: 0.74rem;
+    overflow-x: auto;
+  }
+
+  .mobile-showcase-grid {
+    gap: 24px;
+  }
+
+  .mobile-copy-side h3 {
+    font-size: 1.38rem;
+  }
+
+  .dl-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px;
+    gap: 14px;
+  }
+
+  .dl-card .btn {
+    width: 100%;
+  }
+
+  .dl-meta {
+    word-break: break-word;
+  }
+
+  .contact-card {
+    padding: 24px 18px;
+    gap: 20px;
+  }
+
+  .contact-actions {
+    width: 100%;
+  }
+
+  .email-pill {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    border-radius: 16px;
+    padding: 10px 12px;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  #contactEmailText {
+    word-break: break-all;
+  }
+
+  .footer {
+    padding: 28px 0 36px;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .footer-links {
+    gap: 14px;
+  }
+
+  .modal-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-info-box code {
+    word-break: break-all;
+  }
+
+  .toast {
+    width: calc(100% - 32px);
+    max-width: 360px;
+    text-align: center;
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
+  .brand-logo {
+    height: 26px;
+  }
+
+  .brand-wordmark {
+    font-size: 1rem;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    padding: 6px 11px;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+  }
+
+  .hero-cta .btn {
+    width: 100%;
+  }
+
+  .hero-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .hero-app-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .hero-app-name {
+    font-size: 1.12rem;
+    flex-wrap: wrap;
+  }
+
+  .product-identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .product-cta-group {
+    flex-direction: column;
+  }
+
+  .product-cta-group .btn {
+    width: 100%;
+  }
+
+  .window-dots {
+    display: none;
+  }
+
+  .troca-desktop-panel,
+  .troca-mobile-panel {
+    padding: 14px 10px;
+  }
+
+  .radial-stage {
+    max-width: 276px;
+    min-height: 272px;
+  }
+
+  .radial-center {
+    width: 72px;
+    height: 72px;
+  }
+
+  .radial-center img {
+    width: 32px;
+    height: 32px;
+  }
+
+  .radial-center span {
+    font-size: 0.56rem;
+  }
+
+  .radial-petal {
+    width: 80px;
+    padding: 6px 4px;
+    border-radius: 13px;
+  }
+
+  .petal-ico {
+    font-size: 1.05rem;
+    margin-bottom: 2px;
+  }
+
+  .petal-lbl {
+    font-size: 0.61rem;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .fz-rpg-actions .btn,
+  .fz-invite-row .btn,
+  .email-pill .btn {
+    width: 100%;
+  }
+
+  .contact-btns .btn {
+    flex: 1 1 130px;
+  }
+
+  .modal-foot .btn {
+    flex: 1 1 120px;
   }
 }
 
