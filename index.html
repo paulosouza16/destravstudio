@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#12163A" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("destrav-theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <meta
     name="description"
     content="DestravStudio — Estúdio independente brasileiro de apps nativos e web. Conheça o FAZAI (organizador offline + sync em tempo real) e o Troca (roda radial, gráfica CMYK, IA local e downloads)."
@@ -31,7 +40,7 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand-link" aria-label="DestravStudio — Início">
-        <img src="./assets/destrav-logo.svg" alt="Logo DestravStudio" class="brand-logo" width="34" height="34" />
+        <img src="./assets/destrav-logo.svg" alt="Logo DestravStudio" class="brand-logo" data-brand-logo width="34" height="34" />
         <span class="brand-wordmark">Destrav<span class="brand-accent">Studio</span></span>
       </a>
 
@@ -45,6 +54,22 @@
       </nav>
 
       <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Ativar tema claro"
+          title="Alternar tema claro/escuro"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
         <a href="#downloads" class="btn btn-primary btn-sm">Central de Downloads</a>
         <button
           type="button"
@@ -65,7 +90,7 @@
   <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile" hidden>
     <div class="drawer-head">
       <a href="#top" class="brand-link" aria-label="DestravStudio — Início">
-        <img src="./assets/destrav-logo.svg" alt="Logo DestravStudio" class="brand-logo" width="28" height="28" />
+        <img src="./assets/destrav-logo.svg" alt="Logo DestravStudio" class="brand-logo" data-brand-logo width="28" height="28" />
         <span class="brand-wordmark">Destrav<span class="brand-accent">Studio</span></span>
       </a>
       <button type="button" class="drawer-close" id="drawerClose" aria-label="Fechar menu">✕</button>
@@ -746,7 +771,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand">
-        <img src="./assets/destrav-logo.svg" alt="DestravStudio" width="28" height="28" />
+        <img src="./assets/destrav-logo.svg" alt="DestravStudio" class="brand-logo" data-brand-logo width="28" height="28" />
         <div>
           <div class="brand-wordmark">Destrav<span class="brand-accent">Studio</span></div>
           <div class="footer-copy">© <span id="footerYear">2026</span> DestravStudio. Todos os direitos reservados.</div>

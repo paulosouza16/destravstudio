@@ -107,6 +107,55 @@
     }
   }
 
+  /* -------------------- THEME SWITCHER -------------------- */
+  const themeToggle = document.getElementById("themeToggle");
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+  function applyTheme(theme, persist) {
+    const mode = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", mode);
+    if (themeMeta) {
+      themeMeta.setAttribute("content", mode === "light" ? "#F4F5FC" : "#12163A");
+    }
+    const logoSrc =
+      mode === "light"
+        ? "./assets/destrav-logo-light.svg"
+        : "./assets/destrav-logo.svg";
+    document.querySelectorAll("[data-brand-logo]").forEach((img) => {
+      img.setAttribute("src", logoSrc);
+    });
+    if (themeToggle) {
+      const isLight = mode === "light";
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.setAttribute(
+        "aria-label",
+        isLight ? "Ativar tema escuro" : "Ativar tema claro"
+      );
+      themeToggle.setAttribute(
+        "title",
+        isLight ? "Mudar para tema escuro" : "Mudar para tema claro"
+      );
+    }
+    if (persist) {
+      try {
+        localStorage.setItem("destrav-theme", mode);
+      } catch {
+        // Ignora se o navegador bloquear localStorage
+      }
+    }
+  }
+
+  applyTheme(document.documentElement.getAttribute("data-theme") || "dark", false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+      applyTheme(next, true);
+      showToast(next === "light" ? "Tema claro ativado" : "Tema escuro ativado");
+    });
+  }
+
   /* -------------------- MOBILE DRAWER & NAV -------------------- */
   const navToggle = document.getElementById("navToggle");
   const mobileDrawer = document.getElementById("mobileDrawer");
