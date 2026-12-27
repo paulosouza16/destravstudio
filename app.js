@@ -785,6 +785,7 @@
   const packages = [
     {
       id: "fazai-web",
+      platform: "web",
       logo: "./assets/fazai-logo.png",
       title: "FAZAI Web / PWA",
       version: `v${fazaiCfg.version || "3.3.0"}`,
@@ -796,6 +797,7 @@
     },
     {
       id: "fazai-windows",
+      platform: "windows",
       logo: "./assets/fazai-logo.png",
       title: "FAZAI Windows",
       version: `v${fazaiCfg.version || "3.3.0"}`,
@@ -809,6 +811,7 @@
     },
     {
       id: "troca-windows",
+      platform: "windows",
       logo: "./assets/troca-logo.png",
       title: "Troca Windows 11",
       version: `v${trocaCfg.version || "2.0.0"}`,
@@ -822,6 +825,7 @@
     },
     {
       id: "troca-android",
+      platform: "android",
       logo: "./assets/troca-logo.png",
       title: "Troca Android",
       version: `v${trocaCfg.version || "2.0.0"}`,
@@ -835,6 +839,7 @@
     },
     {
       id: "troca-pwa",
+      platform: "pwa",
       logo: "./assets/troca-logo.png",
       title: "Troca Mobile PWA",
       version: `v${trocaCfg.version || "2.0.0"}`,
@@ -842,6 +847,7 @@
       url: trocaCfg.pwaUrl || "",
       btnLabel: trocaCfg.pwaUrl ? "Abrir PWA ↗" : "Instalar PWA",
       btnClass: "btn-glass",
+      external: true,
       fileName: "Acesso HTTPS (Render / Cloudflare / VPS)",
       requirements: trocaCfg.pwaRequirements || "Chrome ou Edge no Android",
       configKey: "apps.troca.pwaUrl"
@@ -883,6 +889,17 @@
     if (downloadModal) downloadModal.hidden = true;
   }
 
+  function triggerFileDownload(url, fileName) {
+    const link = document.createElement("a");
+    link.href = url;
+    if (fileName) link.setAttribute("download", fileName);
+    link.rel = "noopener";
+    link.style.display = "none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  }
+
   function openDownloadModal(pkg) {
     if (!downloadModal) return;
     dlModalKicker.textContent = `Pacote ${pkg.version}`;
@@ -906,6 +923,44 @@
     downloadModal.hidden = false;
   }
 
+  function openInstallModal(pkg) {
+    if (!downloadModal) return;
+    dlModalKicker.textContent = `Download iniciado · ${pkg.version}`;
+    dlModalTitle.textContent = pkg.title;
+
+    const steps =
+      pkg.platform === "android"
+        ? [
+            `Aguarde o download de <code>${pkg.fileName}</code> terminar na barra de notificações.`,
+            `Toque no arquivo baixado (ou abra a pasta <strong>Downloads</strong> do celular).`,
+            `Se o Android solicitar, ative <strong>Permitir desta fonte</strong> (<em>Instalar apps desconhecidos</em>) e toque em <strong>Instalar</strong>.`
+          ]
+        : [
+            `Aguarde o download de <code>${pkg.fileName}</code> concluir no navegador.`,
+            `Abra o arquivo baixado para iniciar o instalador.`,
+            `Se o <strong>Windows SmartScreen</strong> aparecer, clique em <strong>Mais informações</strong> → <strong>Executar assim mesmo</strong>.`
+          ];
+
+    dlModalBody.innerHTML = `
+      <p>Seu navegador começou a baixar <code>${pkg.fileName}</code>. Como instalar:</p>
+      <ol class="install-steps">
+        ${steps.map((s) => `<li>${s}</li>`).join("")}
+      </ol>
+      <div class="modal-info-box">
+        <strong>Requisitos:</strong> ${pkg.requirements}
+      </div>
+    `;
+
+    const primaryBtnClass = pkg.btnClass === "btn-glass" ? "btn-primary" : pkg.btnClass;
+    dlModalFoot.innerHTML = `
+      <a href="${pkg.url}" download="${pkg.fileName}" rel="noopener" class="btn ${primaryBtnClass} btn-sm">Baixar novamente ↓</a>
+      <button type="button" class="btn btn-glass btn-sm" id="dlModalDone">Fechar</button>
+    `;
+    const doneBtn = document.getElementById("dlModalDone");
+    if (doneBtn) doneBtn.addEventListener("click", closeModal);
+    downloadModal.hidden = false;
+  }
+
   document.addEventListener("click", (e) => {
     const trigger = e.target.closest("[data-download]");
     if (!trigger) return;
@@ -914,8 +969,14 @@
     if (!pkg) return;
 
     if (pkg.url) {
-      window.open(pkg.url, "_blank", "noopener");
-      showToast(`Abrindo download de ${pkg.title}...`);
+      if (pkg.external) {
+        window.open(pkg.url, "_blank", "noopener");
+        showToast(`Abrindo ${pkg.title}...`);
+      } else {
+        triggerFileDownload(pkg.url, pkg.fileName);
+        openInstallModal(pkg);
+        showToast(`Baixando ${pkg.fileName}...`);
+      }
     } else {
       openDownloadModal(pkg);
     }
