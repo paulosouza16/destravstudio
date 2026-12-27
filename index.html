@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090B14" />
+  <meta
+    name="description"
+    content="DestravStudio — Estúdio independente brasileiro de apps nativos e web. Conheça o FAZAI (organizador offline + sync em tempo real) e o Troca (roda radial, gráfica CMYK, IA local e downloads)."
+  />
+  <title>DestravStudio — Apps que destravam seu trabalho</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/destrav-favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fundo atmosférico com aurora + grid técnico -->
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="aurora aurora-violet"></div>
+    <div class="aurora aurora-cyan"></div>
+    <div class="aurora aurora-orange"></div>
+  </div>
+
+  <!-- Navbar fixa translúcida -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-link" aria-label="DestravStudio — Início">
+        <img src="./assets/destrav-logo.svg" alt="Logo DestravStudio" class="brand-logo" width="34" height="34" />
+        <span class="brand-wordmark">Destrav<span class="brand-accent">Studio</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#apps" data-nav="apps">Apps</a>
+        <a href="#fazai" data-nav="fazai">FAZAI</a>
+        <a href="#troca" data-nav="troca">Troca</a>
+        <a href="#downloads" data-nav="downloads">Downloads</a>
+        <a href="#sobre" data-nav="sobre">Sobre</a>
+        <a href="#contato" data-nav="contato">Contato</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#downloads" class="btn btn-primary btn-sm">Central de Downloads</a>
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Drawer Mobile -->
+  <div class="mobile-backdrop" id="mobileBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile" hidden>
+    <div class="drawer-head">
+      <a href="#top" class="brand-link" aria-label="DestravStudio — Início">
+        <img src="./assets/destrav-logo.svg" alt="Logo DestravStudio" class="brand-logo" width="28" height="28" />
+        <span class="brand-wordmark">Destrav<span class="brand-accent">Studio</span></span>
+      </a>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Fechar menu">✕</button>
+    </div>
+    <nav class="drawer-links">
+      <a href="#apps">Apps</a>
+      <a href="#fazai">FAZAI v3.3.0</a>
+      <a href="#troca">Troca v2.0.0</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#sobre">Sobre o Estúdio</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="#downloads" class="btn btn-primary btn-block">Ver Downloads</a>
+  </aside>
+
+  <main id="top">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Estúdio Independente · Apps Nativos &amp; Web
+          </div>
+          <h1 class="hero-title">
+            Ferramentas rápidas que <span class="text-gradient">destravam</span> seu trabalho.
+          </h1>
+          <p class="hero-subtitle" id="heroTagline">
+            Softwares offline-first, rápidos e visuais — construídos para eliminar tarefas repetitivas e dar ritmo real à sua rotina no Windows, Android e Web.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#apps" class="btn btn-primary btn-lg">Conhecer os Apps</a>
+            <a href="#downloads" class="btn btn-glass btn-lg">Central de Downloads</a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Resumo do ecossistema">
+            <div class="metric-item">
+              <span class="metric-value">2 Apps</span>
+              <span class="metric-label">Em produção</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value">3 Plataformas</span>
+              <span class="metric-label">Windows · Android · Web</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <span class="metric-value">Offline-First</span>
+              <span class="metric-label">IA local &amp; Sync real-time</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Destaque Dual-App Flutuante -->
+        <div class="hero-showcase reveal">
+          <a href="#fazai" class="hero-app-card card-fazai">
+            <div class="hero-card-glow glow-fazai" aria-hidden="true"></div>
+            <div class="hero-card-top">
+              <img src="./assets/fazai-logo.png" alt="Logo FAZAI" class="hero-app-logo" />
+              <div>
+                <div class="hero-app-name">FAZAI <span class="pill-version pill-fazai" data-version="fazai">v3.3.0</span></div>
+                <div class="hero-app-cat">Produtividade, RPG &amp; Equipes</div>
+              </div>
+            </div>
+            <p class="hero-app-desc">
+              Organizador visual com 15 telas, captura em 3s, sincronização em tempo real e modo Aventura RPG.
+            </p>
+            <div class="hero-card-foot">
+              <div class="plat-tags">
+                <span>Windows</span>
+                <span>Web / PWA</span>
+              </div>
+              <span class="card-arrow">Explorar →</span>
+            </div>
+          </a>
+
+          <a href="#troca" class="hero-app-card card-troca">
+            <div class="hero-card-glow glow-troca" aria-hidden="true"></div>
+            <div class="hero-card-top">
+              <img src="./assets/troca-logo.png" alt="Logo Troca" class="hero-app-logo" />
+              <div>
+                <div class="hero-app-name">Troca <span class="pill-version pill-troca" data-version="troca">v2.0.0</span></div>
+                <div class="hero-app-cat">Mídia, Gráfica &amp; IA Local</div>
+              </div>
+            </div>
+            <p class="hero-app-desc">
+              Roda radial em 60 fps para pré-impressão PDF/CMYK, remoção de fundo IA, vídeos com GPU e redes sociais.
+            </p>
+            <div class="hero-card-foot">
+              <div class="plat-tags">
+                <span>Windows 11</span>
+                <span>Android APK</span>
+                <span>PWA</span>
+              </div>
+              <span class="card-arrow">Explorar →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VITRINE RÁPIDA (#apps) ==================== -->
+    <section class="section" id="apps">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Ecossistema DestravStudio</span>
+          <h2 class="section-title">Dois apps feitos para uso real todos os dias</h2>
+          <p class="section-desc">
+            Sem assinaturas confusas ou telas lentas. Cada aplicativo resolve um gargalo específico com visual moderno e velocidade nativa.
+          </p>
+        </div>
+
+        <div class="apps-grid">
+          <article class="glass-card app-summary fazai-accent reveal">
+            <div class="summary-top">
+              <img src="./assets/fazai-logo.png" alt="FAZAI" class="summary-logo" />
+              <span class="status-badge status-live"><span class="dot"></span> Web Online</span>
+            </div>
+            <h3>FAZAI</h3>
+            <p class="summary-sub">Organizador de tarefas visual, rápido, offline e colaborativo em tempo real.</p>
+            <ul class="summary-list">
+              <li>15 visões integradas: Hoje, Kanban, Lousa, Grafo, Notas e Calendário</li>
+              <li>Atalho global <code>Ctrl+Alt+N</code> e Widget Flutuante no Windows</li>
+              <li>Modo Aventura RPG com XP, classes e chefes ligados às suas tarefas</li>
+            </ul>
+            <div class="summary-actions">
+              <a href="#fazai" class="btn btn-fazai btn-sm">Ver demo interativa</a>
+              <a href="https://fazai-app-2026.web.app" target="_blank" rel="noopener" class="btn btn-glass btn-sm" data-action="fazai-web">Abrir Web ↗</a>
+            </div>
+          </article>
+
+          <article class="glass-card app-summary troca-accent reveal">
+            <div class="summary-top">
+              <img src="./assets/troca-logo.png" alt="Troca" class="summary-logo" />
+              <span class="status-badge status-pro"><span class="dot"></span> Desktop + Mobile</span>
+            </div>
+            <h3>Troca</h3>
+            <p class="summary-sub">Conversor de mídia, pré-impressão gráfica PDF/CMYK, IA local e downloader de redes.</p>
+            <ul class="summary-list">
+              <li>Roda radial translúcida acionada ao segurar <code>, + .</code> no Windows 11</li>
+              <li>Raio-X Gráfica, CMYK 300/600 DPI, IA Sem Fundo e Kit E-commerce 1200×1200</li>
+              <li>Download de YouTube, YT Music, TikTok sem marca, Reels, Facebook e Pinterest</li>
+            </ul>
+            <div class="summary-actions">
+              <a href="#troca" class="btn btn-troca btn-sm">Testar roda radial</a>
+              <a href="#downloads" class="btn btn-glass btn-sm">Baixar pacotes</a>
+            </div>
+          </article>
+
+          <article class="glass-card app-summary app-upcoming reveal">
+            <div class="summary-top">
+              <div class="upcoming-icon">+</div>
+              <span class="status-badge status-soon">Em breve</span>
+            </div>
+            <h3>Próximo App</h3>
+            <p class="summary-sub">A vitrine da DestravStudio já está preparada para receber novos lançamentos.</p>
+            <ul class="summary-list">
+              <li>Automação prática e design direto ao ponto</li>
+              <li>Foco em desempenho local e experiência fluida</li>
+              <li>Acompanhe as novidades ou sugira uma ferramenta</li>
+            </ul>
+            <div class="summary-actions">
+              <a href="#contato" class="btn btn-glass btn-sm">Sugerir uma ideia</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEEP-DIVE 1: FAZAI ==================== -->
+    <section class="section section-fazai" id="fazai">
+      <div class="container">
+        <div class="product-header reveal">
+          <div class="product-identity">
+            <img src="./assets/fazai-logo.png" alt="Logo FAZAI" class="product-logo" />
+            <div>
+              <div class="product-badges">
+                <span class="pill-version pill-fazai" data-version="fazai">v3.3.0</span>
+                <span class="pill-neutral">Windows .exe</span>
+                <span class="pill-neutral">Web / PWA</span>
+              </div>
+              <h2 class="product-title">FAZAI</h2>
+              <p class="product-lead">
+                Seu organizador de tarefas pessoal e de equipe — com velocidade offline, visual glassmorphism e motivação real.
+              </p>
+            </div>
+          </div>
+
+          <div class="product-cta-group">
+            <a
+              href="https://fazai-app-2026.web.app"
+              target="_blank"
+              rel="noopener"
+              class="btn btn-fazai btn-lg"
+              data-action="fazai-web"
+            >
+              Abrir FAZAI Web ↗
+            </a>
+            <button type="button" class="btn btn-glass btn-lg" data-download="fazai-windows">
+              Baixar Windows (.exe)
+            </button>
+          </div>
+        </div>
+
+        <!-- DEMO INTERATIVA DO FAZAI -->
+        <div class="demo-frame fazai-frame reveal" role="region" aria-label="Demonstração interativa do FAZAI">
+          <div class="window-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="window-title">FAZAI v3.3.0 — Prévia Interativa (clique nas abas e tarefas!)</div>
+            <div class="window-chip chip-lime">● Offline &amp; Sync</div>
+          </div>
+
+          <div class="fazai-demo-layout">
+            <!-- Sidebar Miniatura -->
+            <aside class="fazai-sidebar">
+              <div class="fz-brand">
+                <img src="./assets/fazai-logo.png" alt="" width="24" height="24" />
+                <span>FAZAI</span>
+              </div>
+
+              <div class="fz-gamify">
+                <div class="fz-gamify-top">
+                  <span id="fzLevelLabel">Nível 5 · Campeão</span>
+                  <span class="fz-streak">🔥 12d</span>
+                </div>
+                <div class="fz-xp-track">
+                  <div class="fz-xp-fill" id="fzXpFill" style="width: 62%;"></div>
+                </div>
+                <div class="fz-xp-sub" id="fzXpText">310 / 500 XP</div>
+              </div>
+
+              <nav class="fz-nav" role="tablist" aria-label="Telas do FAZAI">
+                <button type="button" class="fz-tab active" role="tab" aria-selected="true" data-fz-tab="today">
+                  <span class="fz-tab-ico">☀️</span> Hoje
+                  <span class="fz-count" id="fzTodayCount">3</span>
+                </button>
+                <button type="button" class="fz-tab" role="tab" aria-selected="false" data-fz-tab="board">
+                  <span class="fz-tab-ico">🗂️</span> Quadro
+                </button>
+                <button type="button" class="fz-tab" role="tab" aria-selected="false" data-fz-tab="rpg">
+                  <span class="fz-tab-ico">⚔️</span> Aventura RPG
+                </button>
+                <button type="button" class="fz-tab" role="tab" aria-selected="false" data-fz-tab="team">
+                  <span class="fz-tab-ico">👥</span> Equipe
+                </button>
+              </nav>
+
+              <div class="fz-shortcut-hint">
+                <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> Nova tarefa
+              </div>
+            </aside>
+
+            <!-- Conteúdo Dinâmico -->
+            <div class="fazai-stage" id="fzStage">
+              <!-- ABA 1: HOJE -->
+              <div class="fz-panel active" data-fz-panel="today">
+                <div class="fz-panel-head">
+                  <div>
+                    <h3>Hoje · Domingo</h3>
+                    <p>Marque uma tarefa abaixo para ganhar <strong>+25 XP</strong> ao vivo.</p>
+                  </div>
+                  <button type="button" class="fz-reset-btn" id="fzResetTasks">Resetar demo</button>
+                </div>
+
+                <div class="fz-task-list" id="fzTaskList">
+                  <!-- Renderizado via app.js -->
+                </div>
+              </div>
+
+              <!-- ABA 2: QUADRO KANBAN -->
+              <div class="fz-panel" data-fz-panel="board" hidden>
+                <div class="fz-panel-head">
+                  <div>
+                    <h3>Quadro Kanban</h3>
+                    <p>Visão visual por etapas com prioridades e atalhos rápidos.</p>
+                  </div>
+                </div>
+                <div class="fz-kanban">
+                  <div class="fz-col">
+                    <div class="fz-col-head"><span>A Fazer</span><span class="fz-col-badge">2</span></div>
+                    <div class="fz-kcard">
+                      <span class="fz-prio prio-high">Alta</span>
+                      <div class="fz-kcard-title">Fechar landing page DestravStudio</div>
+                      <div class="fz-kcard-meta">🎨 Design · Hoje</div>
+                    </div>
+                    <div class="fz-kcard">
+                      <span class="fz-prio prio-med">Média</span>
+                      <div class="fz-kcard-title">Revisar backup semanal</div>
+                      <div class="fz-kcard-meta">⚙️ Sistema · Amanhã</div>
+                    </div>
+                  </div>
+                  <div class="fz-col">
+                    <div class="fz-col-head"><span>Em Progresso</span><span class="fz-col-badge">1</span></div>
+                    <div class="fz-kcard">
+                      <span class="fz-prio prio-high">Alta</span>
+                      <div class="fz-kcard-title">Atualizar instalador FAZAI v3.3</div>
+                      <div class="fz-kcard-meta">🚀 Release · 15:00</div>
+                    </div>
+                  </div>
+                  <div class="fz-col">
+                    <div class="fz-col-head"><span>Concluído</span><span class="fz-col-badge fz-badge-done">2</span></div>
+                    <div class="fz-kcard kcard-done">
+                      <span class="fz-prio prio-low">Feito</span>
+                      <div class="fz-kcard-title">Sincronizar Google Agenda</div>
+                      <div class="fz-kcard-meta">✓ +25 XP</div>
+                    </div>
+                    <div class="fz-kcard kcard-done">
+                      <span class="fz-prio prio-low">Feito</span>
+                      <div class="fz-kcard-title">Publicar versão Web PWA</div>
+                      <div class="fz-kcard-meta">✓ +40 XP</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ABA 3: AVENTURA RPG -->
+              <div class="fz-panel" data-fz-panel="rpg" hidden>
+                <div class="fz-panel-head">
+                  <div>
+                    <h3>Aventura RPG</h3>
+                    <p>Suas tarefas reais viram golpes contra monstros da procrastinação.</p>
+                  </div>
+                  <div class="fz-class-switch" id="fzClassSwitch">
+                    <button type="button" class="fz-class-btn active" data-class="guardian">⚔️ Guardião</button>
+                    <button type="button" class="fz-class-btn" data-class="mage">🔮 Mago</button>
+                    <button type="button" class="fz-class-btn" data-class="ranger">🏹 Caçador</button>
+                  </div>
+                </div>
+
+                <div class="fz-arena">
+                  <div class="fz-combatant hero-side">
+                    <div class="fz-avatar hero-avatar" id="fzHeroEmoji">⚔️</div>
+                    <div class="fz-comb-name" id="fzHeroName">Guardião do Foco</div>
+                    <div class="fz-comb-sub" id="fzHeroPerk">+20% dano em prioridade Alta</div>
+                  </div>
+
+                  <div class="fz-vs">VS</div>
+
+                  <div class="fz-combatant boss-side" id="fzBossBox">
+                    <div class="fz-avatar boss-avatar" id="fzBossEmoji">🟢</div>
+                    <div class="fz-comb-name" id="fzBossName">Slime da Preguiça</div>
+                    <div class="fz-comb-sub" id="fzBossTaunt">“Só mais 5 minutinhos no celular...”</div>
+                    <div class="fz-hp-wrap">
+                      <div class="fz-hp-bar"><div class="fz-hp-fill" id="fzBossHpFill" style="width: 100%;"></div></div>
+                      <span id="fzBossHpText">120 / 120 HP</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fz-rpg-actions">
+                  <button type="button" class="btn btn-fazai btn-sm" id="fzAttackBtn">
+                    ⚡ Atacar (Concluir Tarefa)
+                  </button>
+                  <span class="fz-rpg-log" id="fzRpgLog">Pronto para batalhar!</span>
+                </div>
+              </div>
+
+              <!-- ABA 4: EQUIPE & NUVEM -->
+              <div class="fz-panel" data-fz-panel="team" hidden>
+                <div class="fz-panel-head">
+                  <div>
+                    <h3>Equipe &amp; Nuvem</h3>
+                    <p>Colabore em tempo real sem criar conta (modo anônimo) ou conecte seu App ↔ Web.</p>
+                  </div>
+                </div>
+
+                <div class="fz-team-card">
+                  <div class="fz-invite-box">
+                    <span class="fz-invite-label">Link de convite do projeto</span>
+                    <div class="fz-invite-row">
+                      <code id="fzInviteCode">fazai-app-2026.web.app/?convite=DESTRAV-2026</code>
+                      <button type="button" class="btn btn-fazai btn-sm" id="fzCopyInvite">Copiar link</button>
+                    </div>
+                  </div>
+                  <div class="fz-members">
+                    <div class="fz-member">
+                      <span class="fz-mem-avatar" style="background:#4B2EF0;">P</span>
+                      <div><strong>Paulo</strong><span>Dono · Online agora</span></div>
+                      <span class="fz-mem-dot"></span>
+                    </div>
+                    <div class="fz-member">
+                      <span class="fz-mem-avatar" style="background:#0EA5E9;">🦫</span>
+                      <div><strong>Capivara Roxa</strong><span>Convidado anônimo · Editor</span></div>
+                      <span class="fz-mem-dot"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Pilares FAZAI -->
+        <div class="features-grid reveal">
+          <div class="feature-card">
+            <div class="feat-icon feat-fazai">🧭</div>
+            <h4>15 Telas Integradas</h4>
+            <p>Hoje, Inbox, Planejador, Kanban, Projetos, Notas, Lousa, Grafo, Calendário, Foco, Equipe e mais.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-fazai">☁️</div>
+            <h4>100% Offline + Sync</h4>
+            <p>Seus dados ficam salvos localmente no PC com sincronização opcional em tempo real via nuvem.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-fazai">⚡</div>
+            <h4>Captura em 3 segundos</h4>
+            <p>Use <code>Ctrl+Alt+N</code> em qualquer janela do Windows ou mantenha o Widget Flutuante ativo.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-fazai">🎮</div>
+            <h4>Aventura RPG &amp; Foco</h4>
+            <p>XP, ofensivas diárias, 3 classes de herói, evolução visual e timer Pomodoro integrado.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-fazai">👥</div>
+            <h4>Equipe sem Atrito</h4>
+            <p>Envie um link de convite e sua equipe entra em 1 clique — com conta ou no modo anônimo.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-fazai">🛡️</div>
+            <h4>Backups &amp; Google Agenda</h4>
+            <p>Backups automáticos diários em JSON local e integração opcional com sua Google Agenda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DEEP-DIVE 2: TROCA ==================== -->
+    <section class="section section-troca" id="troca">
+      <div class="container">
+        <div class="product-header reveal">
+          <div class="product-identity">
+            <img src="./assets/troca-logo.png" alt="Logo Troca" class="product-logo" />
+            <div>
+              <div class="product-badges">
+                <span class="pill-version pill-troca" data-version="troca">v2.0.0</span>
+                <span class="pill-neutral">Windows 11</span>
+                <span class="pill-neutral">Android APK</span>
+                <span class="pill-neutral">Mobile PWA</span>
+              </div>
+              <h2 class="product-title">Troca</h2>
+              <p class="product-lead">
+                Uma roda radial em 60 fps para gráficas, designers, e-commerce e criadores — agora também no seu celular.
+              </p>
+            </div>
+          </div>
+
+          <div class="product-cta-group">
+            <button type="button" class="btn btn-troca btn-lg" data-download="troca-windows">
+              Baixar Windows (.exe)
+            </button>
+            <button type="button" class="btn btn-glass btn-lg" data-download="troca-android">
+              Baixar APK Android
+            </button>
+            <button type="button" class="btn btn-glass btn-lg" data-download="troca-pwa">
+              PWA Mobile
+            </button>
+          </div>
+        </div>
+
+        <!-- DEMO INTERATIVA DO TROCA -->
+        <div class="demo-frame troca-frame reveal" role="region" aria-label="Demonstração interativa do Troca">
+          <div class="window-topbar">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="troca-mode-switch" role="tablist" aria-label="Modo de exibição do Troca">
+              <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-troca-mode="desktop">
+                🖥️ Desktop · Roda Radial (<code>,+.</code>)
+              </button>
+              <button type="button" class="mode-btn" role="tab" aria-selected="false" data-troca-mode="mobile">
+                📱 Android / PWA
+              </button>
+            </div>
+            <div class="window-chip chip-cyan">● IA Local + GPU</div>
+          </div>
+
+          <!-- MODO DESKTOP: SIMULADOR DA RODA RADIAL -->
+          <div class="troca-desktop-panel" id="trocaDesktopPanel">
+            <div class="troca-cat-bar" role="group" aria-label="Categoria de arquivo">
+              <button type="button" class="cat-chip active" data-troca-cat="pdf">📄 PDF Gráfica</button>
+              <button type="button" class="cat-chip" data-troca-cat="image">🖼️ Imagem + IA</button>
+              <button type="button" class="cat-chip" data-troca-cat="video">🎬 Vídeo &amp; Áudio</button>
+              <button type="button" class="cat-chip" data-troca-cat="social">🌐 Redes Sociais</button>
+            </div>
+
+            <div class="radial-layout">
+              <div class="radial-stage" id="radialStage">
+                <div class="radial-glow" id="radialGlow" aria-hidden="true"></div>
+                <div class="radial-ring" id="radialRing">
+                  <!-- Pétalas renderizadas dinamicamente via app.js -->
+                </div>
+                <div class="radial-center" aria-hidden="true">
+                  <img src="./assets/troca-logo.png" alt="" width="44" height="44" />
+                  <span id="radialCenterBadge">PDF</span>
+                </div>
+              </div>
+
+              <div class="radial-inspector" id="radialInspector">
+                <div class="inspector-kicker" id="inspKicker">PRÉ-IMPRESSÃO GRÁFICA</div>
+                <h3 class="inspector-title" id="inspTitle">Raio-X Gráfica</h3>
+                <p class="inspector-desc" id="inspDesc">
+                  Analisa em 1 segundo se o PDF está em RGB ou CMYK, menor DPI das imagens, transparências, fontes e sangria.
+                </p>
+                <div class="inspector-terminal" id="inspOutput">
+                  <!-- Saída simulada dinâmica -->
+                </div>
+                <div class="inspector-hint">
+                  Passe o mouse ou clique nas pétalas ao redor da roda para simular cada preset.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODO MOBILE: MOCKUP ANDROID / PWA -->
+          <div class="troca-mobile-panel" id="trocaMobilePanel" hidden>
+            <div class="mobile-showcase-grid">
+              <div class="phone-mockup">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-head">
+                  <img src="./assets/troca-logo.png" alt="" width="30" height="30" />
+                  <div>
+                    <div class="phone-brand">TROCA</div>
+                    <div class="phone-sub">CONVERSOR DE MÍDIA · VÍDEO · PDF</div>
+                  </div>
+                </div>
+                <div class="phone-chips" id="phonePlatChips">
+                  <button type="button" class="pchip active" data-plat="youtube">▶️ YouTube</button>
+                  <button type="button" class="pchip" data-plat="tiktok">🎵 TikTok</button>
+                  <button type="button" class="pchip" data-plat="instagram">📸 Instagram</button>
+                  <button type="button" class="pchip" data-plat="pinterest">📌 Pinterest</button>
+                </div>
+                <div class="phone-input-sim">
+                  <span id="phoneUrlSim">https://youtube.com/watch?v=...</span>
+                </div>
+                <div class="phone-detected" id="phoneDetected">
+                  <span>▶️ YouTube</span>
+                  <span class="phone-badge">HD + MP3 320k</span>
+                </div>
+                <div class="phone-presets" id="phonePresets">
+                  <!-- Presets dinâmicos via app.js -->
+                </div>
+              </div>
+
+              <div class="mobile-copy-side">
+                <span class="inspector-kicker">ANDROID APK &amp; PWA</span>
+                <h3>Compartilhou o link, baixou limpo.</h3>
+                <p>
+                  No celular, o Troca entra direto no menu nativo <strong>Compartilhar → Troca</strong>. Baixe vídeos, áudios, playlists ou imagens em segundos — ou converta arquivos direto da galeria.
+                </p>
+                <ul class="summary-list">
+                  <li><strong>TikTok sem marca d'água</strong> (remove streams com watermark)</li>
+                  <li><strong>YouTube &amp; YT Music</strong> (MP3 320k, MP4 1080p, capa e playlists)</li>
+                  <li><strong>Instagram, Facebook &amp; Pinterest</strong> (Auto HD, PNG e Sem Fundo IA)</li>
+                  <li><strong>Galeria Mobile</strong>: Kit E-commerce, WhatsApp MP4, Reels 9:16 e PDF CMYK</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6 Pilares Troca -->
+        <div class="features-grid reveal">
+          <div class="feature-card">
+            <div class="feat-icon feat-troca">🎯</div>
+            <h4>Roda Radial em 60 fps</h4>
+            <p>Segure <code>, + .</code>, use o botão lateral do mouse ou clique direito no Explorer sem roubar o foco.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-troca">🖨️</div>
+            <h4>PDF &amp; Pré-Impressão</h4>
+            <p>Raio-X Gráfica, CMYK 300/600 DPI com perfil <code>.icc</code>, Sangria 3 mm, marcas de corte e juntar PDFs.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-troca">✨</div>
+            <h4>IA Local 100% Offline</h4>
+            <p>Sem Fundo (<code>u2netp</code> e <code>IS-Net 1024px</code>), Kit E-commerce 1200×1200 e Upscale 2× nítido.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-troca">🎬</div>
+            <h4>Vídeo &amp; Áudio com GPU</h4>
+            <p>Aceleração NVIDIA NVENC, AMD AMF e Intel QSV. Reels 9:16, WhatsApp &lt;16 MB e corte de silêncio.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-troca">🌐</div>
+            <h4>Redes Sociais &amp; Playlists</h4>
+            <p>Suporte para YouTube, YT Music, TikTok sem marca, Instagram, Facebook, Pinterest e qualquer imagem.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feat-icon feat-troca">🤖</div>
+            <h4>Pastas Vigiadas</h4>
+            <p>Solte arquivos numa Watch Folder e deixe o Troca converter automaticamente com histórico completo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOBRE / FILOSOFIA (#sobre) ==================== -->
+    <section class="section" id="sobre">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Sobre a DestravStudio</span>
+          <h2 class="section-title">Engenharia enxuta, visual cuidadoso</h2>
+          <p class="section-desc">
+            Cada ferramenta nasce de problemas reais do dia a dia — pensada para ser aberta em milissegundos e resolvida em poucos cliques.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="glass-card pillar-card reveal">
+            <span class="pillar-num">01</span>
+            <h3>Design que dá prazer de usar</h3>
+            <p>Interfaces limpas com micro-animações fluidas, contraste confortável e hierarquia clara para você focar no resultado.</p>
+          </div>
+          <div class="glass-card pillar-card reveal">
+            <span class="pillar-num">02</span>
+            <h3>Offline-first &amp; Privacidade</h3>
+            <p>Seus arquivos, PDFs e tarefas funcionam no seu próprio computador — sem depender de fila em servidor ou upload obrigatório.</p>
+          </div>
+          <div class="glass-card pillar-card reveal">
+            <span class="pillar-num">03</span>
+            <h3>Velocidade nativa sem bloat</h3>
+            <p>Atalhos globais, roda radial sem roubar foco, aceleração por GPU e IA rodando direto no hardware local.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CENTRAL DE DOWNLOADS (#downloads) ==================== -->
+    <section class="section" id="downloads">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">Central de Downloads</span>
+          <h2 class="section-title">Baixe ou acesse agora</h2>
+          <p class="section-desc">
+            Escolha seu app e plataforma. Os links podem ser atualizados a qualquer momento pelo arquivo <code>config.js</code>.
+          </p>
+        </div>
+
+        <div class="downloads-grid reveal" id="downloadsGrid">
+          <!-- Renderizado e hidratado via app.js a partir de config.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTATO (#contato) ==================== -->
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="glass-card contact-card reveal">
+          <div class="contact-copy">
+            <span class="section-kicker">Contato &amp; Suporte</span>
+            <h2>Quer testar, sugerir ou reportar algo?</h2>
+            <p>
+              Fale direto com a <strong>DestravStudio</strong> para suporte dos apps, feedback de novas versões ou parcerias.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <div class="email-pill">
+              <span id="contactEmailText">paulojas3223@gmail.com</span>
+              <button type="button" class="btn btn-primary btn-sm" id="copyEmailBtn">Copiar</button>
+            </div>
+            <div class="contact-btns" id="contactExtraBtns">
+              <a href="mailto:paulojas3223@gmail.com" class="btn btn-glass btn-sm" id="mailtoBtn">Enviar e-mail ↗</a>
+              <!-- WhatsApp, GitHub e Instagram aparecem automaticamente se preenchidos em config.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/destrav-logo.svg" alt="DestravStudio" width="28" height="28" />
+        <div>
+          <div class="brand-wordmark">Destrav<span class="brand-accent">Studio</span></div>
+          <div class="footer-copy">© <span id="footerYear">2026</span> DestravStudio. Todos os direitos reservados.</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#apps">Apps</a>
+        <a href="#fazai">FAZAI</a>
+        <a href="#troca">Troca</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Download / Guia de Pacote -->
+  <div class="modal-backdrop" id="downloadModal" hidden role="dialog" aria-modal="true" aria-labelledby="dlModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="section-kicker" id="dlModalKicker">Pacote de Instalação</span>
+          <h3 id="dlModalTitle">Download</h3>
+        </div>
+        <button type="button" class="drawer-close" id="dlModalClose" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body" id="dlModalBody"></div>
+      <div class="modal-foot" id="dlModalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

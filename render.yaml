@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: destravstudio
+    runtime: static
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: sameorigin
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /styles.css
+        name: Cache-Control
+        value: public, max-age=300, must-revalidate
+      - path: /app.js
+        name: Cache-Control
+        value: public, max-age=300, must-revalidate
+      - path: /config.js
+        name: Cache-Control
+        value: public, max-age=300, must-revalidate
