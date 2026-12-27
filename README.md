@@ -49,7 +49,7 @@ Enquanto uma URL de download estiver vazia (`""`), o site abre um modal elegante
 ### Render (Grátis + HTTPS + Auto-Deploy)
 1. Crie um repositório no GitHub (ex.: `destravstudio`) e suba a pasta `c:\hub`:
    ```powershell
-   git remote add origin https://github.com/SEU-USUARIO/destravstudio.git
+   git remote add origin https://github.com/paulosouza16/destravstudio.git
    git push -u origin main
    ```
 2. No painel do Render (`https://dashboard.render.com`):
